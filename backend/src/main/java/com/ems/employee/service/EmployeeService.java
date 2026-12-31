@@ -1,8 +1,10 @@
 package com.ems.employee.service;
 
+import com.ems.employee.dto.EmployeeResponse;
 import com.ems.employee.entity.Department;
 import com.ems.employee.entity.Designation;
 import com.ems.employee.entity.Employee;
+import com.ems.employee.exception.ResourceNotFoundException;
 import com.ems.employee.repository.DepartmentRepository;
 import com.ems.employee.repository.DesignationRepository;
 import com.ems.employee.repository.EmployeeRepository;
@@ -30,18 +32,19 @@ public class EmployeeService {
     }
 
     @Transactional(readOnly = true)
-    public List<Employee> getAllEmployees() {
-        return employeeRepository.findAll();
+    public List<EmployeeResponse> getAllEmployees() {
+        return employeeRepository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     @Transactional(readOnly = true)
-    public Employee getEmployeeById(Long id) {
-        return employeeRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Employee not found with ID: " + id));
+    public EmployeeResponse getEmployeeById(Long id) {
+        return toResponse(findEmployeeById(id));
     }
 
-    public Employee createEmployee(Employee employee) {
+    public EmployeeResponse createEmployee(Employee employee) {
 
         if (employeeRepository.existsByEmployeeCode(employee.getEmployeeCode())) {
             throw new RuntimeException(
@@ -56,25 +59,27 @@ public class EmployeeService {
         validateDepartment(employee.getDepartment());
         validateDesignation(employee.getDesignation());
 
-        return employeeRepository.save(employee);
+        return toResponse(employeeRepository.save(employee));
     }
 
-    public Employee updateEmployee(Long id, Employee updatedEmployee) {
+    public EmployeeResponse updateEmployee(Long id, Employee updatedEmployee) {
 
-        Employee existingEmployee = getEmployeeById(id);
+        Employee existingEmployee = findEmployeeById(id);
 
         employeeRepository.findByEmployeeCode(updatedEmployee.getEmployeeCode())
                 .filter(employee -> !employee.getId().equals(id))
                 .ifPresent(employee -> {
                     throw new RuntimeException(
-                            "Employee code already exists: " + updatedEmployee.getEmployeeCode());
+                            "Employee code already exists: "
+                                    + updatedEmployee.getEmployeeCode());
                 });
 
         employeeRepository.findByEmail(updatedEmployee.getEmail())
                 .filter(employee -> !employee.getId().equals(id))
                 .ifPresent(employee -> {
                     throw new RuntimeException(
-                            "Employee email already exists: " + updatedEmployee.getEmail());
+                            "Employee email already exists: "
+                                    + updatedEmployee.getEmail());
                 });
 
         validateDepartment(updatedEmployee.getDepartment());
@@ -92,32 +97,74 @@ public class EmployeeService {
         existingEmployee.setDepartment(updatedEmployee.getDepartment());
         existingEmployee.setDesignation(updatedEmployee.getDesignation());
 
-        return employeeRepository.save(existingEmployee);
+        return toResponse(employeeRepository.save(existingEmployee));
     }
 
     @Transactional(readOnly = true)
-    public List<Employee> getEmployeesByDepartment(Long departmentId) {
-        return employeeRepository.findByDepartmentId(departmentId);
+    public List<EmployeeResponse> getEmployeesByDepartment(Long departmentId) {
+        return employeeRepository.findByDepartmentId(departmentId)
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     @Transactional(readOnly = true)
-    public List<Employee> getEmployeesByDesignation(Long designationId) {
-        return employeeRepository.findByDesignationId(designationId);
+    public List<EmployeeResponse> getEmployeesByDesignation(Long designationId) {
+        return employeeRepository.findByDesignationId(designationId)
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     @Transactional(readOnly = true)
-    public List<Employee> getEmployeesByStatus(String status) {
-        return employeeRepository.findByEmploymentStatus(status);
+    public List<EmployeeResponse> getEmployeesByStatus(String status) {
+        return employeeRepository.findByEmploymentStatus(status)
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     public void deleteEmployee(Long id) {
-        Employee employee = getEmployeeById(id);
-        employeeRepository.delete(employee);
+        employeeRepository.delete(findEmployeeById(id));
+    }
+
+    private Employee findEmployeeById(Long id) {
+        return employeeRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Employee not found with ID: " + id));
+    }
+
+    private EmployeeResponse toResponse(Employee employee) {
+
+        Department department = employee.getDepartment();
+        Designation designation = employee.getDesignation();
+
+        return new EmployeeResponse(
+                employee.getId(),
+                employee.getEmployeeCode(),
+                employee.getFirstName(),
+                employee.getLastName(),
+                employee.getFirstName() + " " + employee.getLastName(),
+                employee.getEmail(),
+                employee.getPhone(),
+                employee.getDateOfBirth(),
+                employee.getHireDate(),
+                employee.getEmploymentStatus(),
+                employee.getSalary(),
+                department != null ? department.getId() : null,
+                department != null ? department.getName() : null,
+                designation != null ? designation.getId() : null,
+                designation != null ? designation.getTitle() : null,
+                employee.getCreatedAt(),
+                employee.getUpdatedAt()
+        );
     }
 
     private void validateDepartment(Department department) {
         if (department != null &&
-                !departmentRepository.existsById(department.getId())) {
+                (department.getId() == null ||
+                        !departmentRepository.existsById(department.getId()))) {
             throw new RuntimeException(
                     "Department not found with ID: " + department.getId());
         }
@@ -125,7 +172,8 @@ public class EmployeeService {
 
     private void validateDesignation(Designation designation) {
         if (designation != null &&
-                !designationRepository.existsById(designation.getId())) {
+                (designation.getId() == null ||
+                        !designationRepository.existsById(designation.getId()))) {
             throw new RuntimeException(
                     "Designation not found with ID: " + designation.getId());
         }

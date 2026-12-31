@@ -4,6 +4,7 @@ import com.ems.employee.entity.Designation;
 import com.ems.employee.service.DesignationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,12 +20,14 @@ public class DesignationController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'HR', 'MANAGER', 'EMPLOYEE')")
     public ResponseEntity<List<Designation>> getAllDesignations() {
         return ResponseEntity.ok(
                 designationService.getAllDesignations());
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'HR', 'MANAGER', 'EMPLOYEE')")
     public ResponseEntity<Designation> getDesignationById(
             @PathVariable Long id) {
 
@@ -33,6 +36,7 @@ public class DesignationController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'HR')")
     public ResponseEntity<Designation> createDesignation(
             @RequestBody Designation designation) {
 
@@ -45,6 +49,7 @@ public class DesignationController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'HR')")
     public ResponseEntity<Designation> updateDesignation(
             @PathVariable Long id,
             @RequestBody Designation designation) {
@@ -54,6 +59,7 @@ public class DesignationController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'HR')")
     public ResponseEntity<Void> deleteDesignation(
             @PathVariable Long id) {
 
