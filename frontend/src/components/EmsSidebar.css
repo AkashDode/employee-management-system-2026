@@ -1,0 +1,185 @@
+.ems-sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  padding: 25px 17px;
+  display: flex;
+  flex-direction: column;
+  background: #071426;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.ems-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 31px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.ems-brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #2879f6;
+}
+
+.ems-brand strong,
+.ems-brand span,
+.ems-profile-details strong,
+.ems-profile-details span {
+  display: block;
+}
+
+.ems-brand strong {
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.ems-brand span {
+  margin-top: 3px;
+  color: #a8b5c8;
+  font-size: 11px;
+}
+
+.ems-sidebar-label {
+  padding: 0 11px 12px;
+  color: #8190a6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.ems-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ems-nav-link {
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #c0cada;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ems-nav-link:hover,
+.ems-nav-active {
+  background: #172d49;
+  color: #fff;
+}
+
+.ems-nav-active {
+  box-shadow: inset 3px 0 #2879f6;
+}
+
+.ems-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid #23354c;
+}
+
+.ems-sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 5px 17px;
+  min-width: 0;
+}
+
+.ems-profile-avatar {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #2879f6;
+  font-weight: 700;
+}
+
+.ems-profile-details {
+  min-width: 0;
+}
+
+.ems-profile-details strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.ems-profile-details span {
+  margin-top: 3px;
+  color: #91a1b7;
+  font-size: 11px;
+}
+
+.ems-logout-button {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #c0cada;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+}
+
+.ems-logout-button:hover {
+  background: #172d49;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .ems-sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+}
+
+@media (max-width: 680px) {
+  .ems-sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .ems-brand {
+    padding-bottom: 15px;
+  }
+
+  .ems-sidebar-label,
+  .ems-sidebar-bottom {
+    display: none;
+  }
+
+  .ems-nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .ems-nav-link {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

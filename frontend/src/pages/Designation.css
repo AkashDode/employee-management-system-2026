@@ -1,0 +1,112 @@
+.designation-page {
+  background: #f5f7fb;
+}
+
+.designation-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.designation-filters .employee-search {
+  width: min(100%, 520px);
+}
+
+.designation-avatar {
+  color: #8b5cf6;
+  background: #f2edff;
+}
+
+.designation-description {
+  max-width: 360px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.designation-employee-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 42px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: #8b5cf6;
+  background: #f2edff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.designation-modal {
+  max-width: 620px;
+}
+
+.designation-form-grid {
+  grid-template-columns: 1fr;
+}
+
+.designation-form-grid label textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  padding: 11px 12px;
+  border: 1px solid #e3e9f1;
+  border-radius: 8px;
+  outline: none;
+  color: #172033;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.designation-form-grid label textarea:focus {
+  border-color: #2879f6;
+  box-shadow: 0 0 0 3px rgb(40 121 246 / 10%);
+}
+
+.designation-form-grid label textarea:disabled {
+  color: #64748b;
+  background: #f8fafc;
+  cursor: default;
+}
+
+.designation-character-count {
+  color: #8995a8;
+  font-size: 10px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.designation-metadata {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+  border: 1px solid #e8edf4;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .designation-table {
+    min-width: 760px;
+  }
+}
+
+@media (max-width: 650px) {
+  .designation-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .designation-filters .employee-search {
+    width: 100%;
+  }
+
+  .designation-page .employee-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .designation-page .employee-heading-actions {
+    width: 100%;
+  }
+}
